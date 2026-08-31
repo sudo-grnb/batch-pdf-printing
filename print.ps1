@@ -5,11 +5,11 @@ Get-ChildItem -Filter "*.pdf" -File | ForEach-Object {
 
     $process = Start-Process -PassThru `
         -FilePath $acrobat `
-        -ArgumentList "/t `"$($.FullName)`""
+        -ArgumentList "/t `"$($_.FullName)`""
 
     Start-Sleep -Seconds 5
 
-    if (!process.HasExited) {
+    if (!$process.HasExited) {
         $process | Stop-Process -Force
     }
 }

@@ -6,7 +6,7 @@ Get-ChildItem -Filter "*.pdf" -File | ForEach-Object {
 
     $process = Start-Process -PassThru `
         -FilePath $acrobat `
-        -ArgumentList "/t `"$($.FullName)`" `"$printer`""
+        -ArgumentList "/t `"$($_.FullName)`" `"$printer`""
 
     Start-Sleep -Seconds 5
 
